@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadoras de Saúde e Salário</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Calculadoras</h1>
+  <p>IMC · Taxa Metabólica Basal · Salário Líquido</p>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-target="imc">IMC</button>
+    <button class="tab" role="tab" aria-selected="false" data-target="tmb">TMB</button>
+    <button class="tab" role="tab" aria-selected="false" data-target="sal">Salário</button>
+  </div>
+
+  <!-- IMC -->
+  <section id="imc" class="panel active card">
+    <h2>Índice de Massa Corporal</h2>
+    <p class="desc">IMC = peso ÷ altura². Classificação da Organização Mundial da Saúde (OMS) para adultos.</p>
+    <div class="grid">
+      <div class="field"><label for="imc-peso">Peso (kg)</label><input id="imc-peso" type="number" step="0.1" min="1" placeholder="Ex.: 70"></div>
+      <div class="field"><label for="imc-altura">Altura (cm)</label><input id="imc-altura" type="number" step="1" min="30" placeholder="Ex.: 175"></div>
+    </div>
+    <div class="actions"><button class="btn" id="imc-calc">Calcular</button><button class="btn sec" data-clear="imc">Limpar</button></div>
+    <div class="err" id="imc-err"></div>
+    <div class="result" id="imc-res">
+      <div class="big" id="imc-val"></div>
+      <div class="tag" id="imc-cls"></div>
+      <p id="imc-ideal" style="margin:10px 0 0"></p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Classificação</th><th class="num">IMC (kg/m²)</th></tr></thead>
+        <tbody id="imc-table"></tbody>
+      </table></div>
+    </div>
+    <p class="note">O IMC é um indicador geral e não considera massa muscular nem distribuição de gordura. Não substitui avaliação de profissional de saúde.</p>
+  </section>
+
+  <!-- TMB -->
+  <section id="tmb" class="panel card">
+    <h2>Taxa Metabólica Basal</h2>
+    <p class="desc">Calorias que o corpo gasta em repouso. Usa a equação de Mifflin-St Jeor.</p>
+    <div class="grid">
+      <div class="field"><label for="tmb-sexo">Sexo</label>
+        <select id="tmb-sexo"><option value="m">Masculino</option><option value="f">Feminino</option></select></div>
+      <div class="field"><label for="tmb-idade">Idade (anos)</label><input id="tmb-idade" type="number" min="1" max="120" placeholder="Ex.: 25"></div>
+      <div class="field"><label for="tmb-peso">Peso (kg)</label><input id="tmb-peso" type="number" step="0.1" min="1" placeholder="Ex.: 70"></div>
+      <div class="field"><label for="tmb-altura">Altura (cm)</label><input id="tmb-altura" type="number" min="30" placeholder="Ex.: 175"></div>
+      <div class="field full"><label for="tmb-ativ">Nível de atividade física</label>
+        <select id="tmb-ativ">
+          <option value="1.2">Sedentário (pouco ou nenhum exercício)</option>
+          <option value="1.375">Leve (1 a 3 dias por semana)</option>
+          <option value="1.55">Moderado (3 a 5 dias por semana)</option>
+          <option value="1.725">Intenso (6 a 7 dias por semana)</option>
+          <option value="1.9">Muito intenso (treino pesado diário)</option>
+        </select></div>
+    </div>
+    <div class="actions"><button class="btn" id="tmb-calc">Calcular</button><button class="btn sec" data-clear="tmb">Limpar</button></div>
+    <div class="err" id="tmb-err"></div>
+    <div class="result" id="tmb-res">
+      <div class="big" id="tmb-val"></div>
+      <p style="margin:2px 0 12px">calorias por dia em repouso (TMB)</p>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><td>Gasto diário total (com atividade)</td><td class="num" id="tmb-total"></td></tr>
+          <tr><td>Para perder peso (−15%)</td><td class="num" id="tmb-perder"></td></tr>
+          <tr><td>Para ganhar massa (+15%)</td><td class="num" id="tmb-ganhar"></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p class="note">Fórmulas: homens = 10×peso + 6,25×altura − 5×idade + 5; mulheres = 10×peso + 6,25×altura − 5×idade − 161. Valores são estimativas.</p>
+  </section>
+
+  <!-- SALÁRIO -->
+  <section id="sal" class="panel card">
+    <h2>Salário Líquido (CLT)</h2>
+    <p class="desc">Desconta INSS e Imposto de Renda (IRRF) com as tabelas de 2026.</p>
+    <div class="grid">
+      <div class="field full"><label for="sal-bruto">Salário bruto mensal (R$)</label><input id="sal-bruto" type="number" step="0.01" min="0" placeholder="Ex.: 4500"></div>
+      <div class="field"><label for="sal-dep">Dependentes</label><input id="sal-dep" type="number" min="0" step="1" value="0"></div>
+      <div class="field"><label for="sal-outros">Outros descontos (R$)</label><input id="sal-outros" type="number" min="0" step="0.01" value="0" placeholder="Plano de saúde, VT..."></div>
+    </div>
+    <div class="actions"><button class="btn" id="sal-calc">Calcular</button><button class="btn sec" data-clear="sal">Limpar</button></div>
+    <div class="err" id="sal-err"></div>
+    <div class="result" id="sal-res">
+      <div class="big" id="sal-liq"></div>
+      <p style="margin:2px 0 12px">salário líquido mensal</p>
+      <div class="table-wrap"><table>
+        <tbody id="sal-table"></tbody>
+      </table></div>
+    </div>
+    <p class="note">Sem dependentes e sem outras deduções legais, usa-se a dedução mais vantajosa entre INSS e desconto simplificado. Não inclui FGTS (pago pela empresa), pensão alimentícia, adicionais ou 13º. Para fins didáticos.</p>
+  </section>
+</main>
+<footer>Projeto em HTML, CSS e JavaScript</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
