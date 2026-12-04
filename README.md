@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35844556/README.md)
 # Calculadoras: IMC, TMB e Salário Líquido
 
 Site com três calculadoras para o dia a dia: Índice de Massa Corporal (IMC), Taxa Metabólica Basal (TMB) e Salário Líquido. Trabalho prático de HTML, CSS e JavaScript.
